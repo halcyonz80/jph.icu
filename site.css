@@ -37,3 +37,7 @@ p{ margin:0; color:var(--fg-dim); line-height:1.6; }
 }
 @keyframes blink{ 50%{ opacity:0; } }
 @media (prefers-reduced-motion: reduce){ .cursor{ animation:none; } }
+
+.more{ margin-top:16px; }
+.more a{ color:var(--fg); text-decoration:none; border-bottom:1px dashed var(--fg-dim); }
+.more a:hover, .more a:focus-visible{ text-shadow:0 0 8px var(--glow); }

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Chain of Trust</title>
+  <meta name="description" content="A turn-to-page adventure through DNS and encryption. You are a query. Resolve safely." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="stylesheet" href="quest.css" />
+</head>
+<body>
+  <div class="floor" aria-hidden="true"></div>
+
+  <main>
+
+    <!-- ===== TITLE ===== -->
+    <section id="p0" class="title">
+      <p class="kicker">a turn-to-page adventure</p>
+      <h1>CHAIN<span>of</span>TRUST</h1>
+      <p>You are <b>QUERY&nbsp;0x2F</b>, a single question born inside a laptop's stub resolver. Somebody typed <code>jph.icu</code> into a browser, and now you must cross the network, find the true address, and bring it home unforged.</p>
+      <p>Between you and the answer: spoofers, rogue resolvers, poisoned caches and forgers. Your only weapons are cryptography and good judgement.</p>
+      <p class="rules">Don't read straight through. At the end of each page, choose, and turn to the page you're given. Your browser's Back button is your finger in the previous page. Nobody will know.</p>
+      <nav><a href="#p1">Turn to 1 to begin &rarr;</a></nav>
+    </section>
+
+    <!-- ===== 1 ===== -->
+    <section id="p1">
+      <header><span class="pg">1</span><span class="ttl">TTL 64</span></header>
+      <p>You materialise at the edge of the laptop with a hiss of static. Ahead, two roads of light run out into the dark.</p>
+      <p>To the left, a wide, unlit lane hums with traffic: <b>plain UDP, port 53</b>. It's fast and well worn, and anyone standing beside it can read every query that passes.</p>
+      <p>To the right, a narrow tunnel walled with shifting ciphertext: <b>DNS over HTTPS</b>. Slower to enter, but sealed.</p>
+      <nav>
+        <a href="#p14">Take the open UDP lane: turn to 14</a>
+        <a href="#p27">Enter the encrypted tunnel: turn to 27</a>
+      </nav>
+    </section>
+
+    <!-- ===== 14 ===== -->
+    <section id="p14">
+      <header><span class="pg">14</span><span class="ttl">TTL 63</span></header>
+      <p>You streak down the open lane. Packets blur past. Then a figure steps out onto the road, outlined in <span class="foe">amber</span>.</p>
+      <p>"Long way to the resolver," it says, smiling. "I already know the answer you're after. Take it, save yourself the trip." It holds out a glowing record: <code>jph.icu&nbsp;A&nbsp;6.6.6.6</code>.</p>
+      <p>There's no signature on it. But it <em>is</em> very convenient.</p>
+      <nav>
+        <a href="#p66">Accept the answer: turn to 66</a>
+        <a href="#p38">Refuse and accelerate past: turn to 38</a>
+      </nav>
+    </section>
+
+    <!-- ===== 38 ===== -->
+    <section id="p38">
+      <header><span class="pg">38</span><span class="ttl">TTL 62</span></header>
+      <p>You slam through the figure's outstretched hand. It flickers and shouts something about source ports, but you're already gone. You picked a random one, and its guess was wrong.</p>
+      <p>Lesson logged: <em>an answer you didn't ask the right server for is not an answer.</em></p>
+      <p>The lane ends at the base of an enormous tower: the <b>Recursive Resolver</b>.</p>
+      <nav><a href="#p52">Enter the tower: turn to 52</a></nav>
+    </section>
+
+    <!-- ===== 27 ===== -->
+    <section id="p27">
+      <header><span class="pg">27</span><span class="ttl">TTL 63</span></header>
+      <p>The tunnel walls close around you. A gatekeeper of pale light blocks the way and holds up a certificate: <code>CN=resolver.example</code>.</p>
+      <p>"Handshake," it says. "TLS&nbsp;1.3. Trust me and we're done in one round trip."</p>
+      <p>The certificate <em>looks</em> right. The name matches. It would be quicker not to look any further.</p>
+      <nav>
+        <a href="#p45">Walk the certificate chain carefully: turn to 45</a>
+        <a href="#p9">Wave it through, it looks fine: turn to 9</a>
+      </nav>
+    </section>
+
+    <!-- ===== 45 ===== -->
+    <section id="p45">
+      <header><span class="pg">45</span><span class="ttl">TTL 62</span></header>
+      <p>You trace the signature upward: leaf to intermediate, intermediate to a root that sits, glowing, in your own trust store. Every link holds. The validity dates are current. The name is in the SAN, exactly.</p>
+      <p>The gatekeeper nods. Keys are exchanged in a flash of <b>X25519</b>, and the tunnel seals behind you with <b>AES-256-GCM</b>. Nobody on the path can read you now.</p>
+      <nav><a href="#p52">Ride the tunnel to the resolver: turn to 52</a></nav>
+    </section>
+
+    <!-- ===== 52 ===== -->
+    <section id="p52">
+      <header><span class="pg">52</span><span class="ttl">TTL 61</span></header>
+      <p>Inside the Recursive Resolver, shelves of cached records stretch up into the dark, each one ticking down its own TTL.</p>
+      <p>The Cache Keeper peers at you. "<code>jph.icu</code>? I've got one of those. Only three seconds left on it, mind." The record it offers is dim and carries no signature.</p>
+      <nav>
+        <a href="#p71">Take the cached answer: turn to 71</a>
+        <a href="#p19">Ask it to resolve fresh, from the root: turn to 19</a>
+      </nav>
+    </section>
+
+    <!-- ===== 71 ===== -->
+    <section id="p71">
+      <header><span class="pg">71</span><span class="ttl">TTL 60</span></header>
+      <p>You take the record and turn it over. Something is wrong. The glow is slightly the wrong colour, and the TTL is far longer than it should be for a record this old. Somebody has been stuffing this cache with forged replies.</p>
+      <p>You could trust it anyway. It's in the resolver's own cache, after all.</p>
+      <nav>
+        <a href="#p83">Trust the cache: turn to 83</a>
+        <a href="#p19">Drop it and demand a fresh lookup: turn to 19</a>
+      </nav>
+    </section>
+
+    <!-- ===== 19 ===== -->
+    <section id="p19">
+      <header><span class="pg">19</span><span class="ttl">TTL 59</span></header>
+      <p>The resolver flings you outward, to the very top of the namespace: <b>the Root</b>. Thirteen pillars of white light, named <code>a</code> to <code>m</code>, rise out of the floor.</p>
+      <p>"We don't know <code>jph.icu</code>," they intone together. "But we know who holds <code>.icu</code>." They hand you a referral. Beside it, glowing faintly, they offer a second, smaller object: a <b>DS record</b>, the hash of <code>.icu</code>'s key, signed with the Root's own.</p>
+      <nav>
+        <a href="#p33">Take the referral and the DS record: turn to 33</a>
+        <a href="#p58">Just the referral, travel light: turn to 58</a>
+      </nav>
+    </section>
+
+    <!-- ===== 33 ===== -->
+    <section id="p33">
+      <header><span class="pg">33</span><span class="ttl">TTL 58</span></header>
+      <p>The DS record locks onto you like a link of chain. You can feel it pulling taut back toward the Root's key, which your resolver already trusts. Every step from here can be <em>proven</em>.</p>
+      <nav><a href="#p40">Follow the referral to .icu: turn to 40</a></nav>
+    </section>
+
+    <!-- ===== 40 ===== -->
+    <section id="p40">
+      <header><span class="pg">40</span><span class="ttl">TTL 57</span></header>
+      <p>The <code>.icu</code> gate is a ring of rotating keys. A guardian steps forward. "Prove you know us."</p>
+      <p>You present the Root's DS record. The guardian shows its DNSKEY; you hash it, and the two values match exactly. The ring stops spinning.</p>
+      <p>"<code>jph.icu</code> is delegated to <code>alec.ns.cloudflare.com</code>," it says, and hands you another DS record, this one for <code>jph.icu</code>'s own key. Two roads lead on: a bright, long highway, or a shortcut through a sector crackling with <span class="foe">orange</span> noise.</p>
+      <nav>
+        <a href="#p24">Take the long, bright road: turn to 24</a>
+        <a href="#p77">Cut through the noisy sector: turn to 77</a>
+      </nav>
+    </section>
+
+    <!-- ===== 77 ===== -->
+    <section id="p77">
+      <header><span class="pg">77</span><span class="ttl">TTL 56</span></header>
+      <p>The sector is full of open resolvers, misconfigured and howling. A swarm of <span class="foe">spoofed packets</span> wearing someone else's address slams into you, and suddenly your answer is being copied fifty times over and blasted at a stranger's network.</p>
+      <p>The reply you're carrying swells, then strains, then starts to <em>fragment</em>. A flag flickers on your header: <code>TC=1</code>. Truncated.</p>
+      <nav>
+        <a href="#p24">Fall back to TCP and leave the noise behind: turn to 24</a>
+        <a href="#p88">Push on over UDP, it's nearly there: turn to 88</a>
+      </nav>
+    </section>
+
+    <!-- ===== 58 ===== -->
+    <section id="p58">
+      <header><span class="pg">58</span><span class="ttl">TTL 58</span></header>
+      <p>You leave the DS record glowing on the Root's floor and travel on, light and fast.</p>
+      <p>At the <code>.icu</code> gate the guardian squints at you. "No proof? Fine. I'm not your keeper." It waves you through to <code>jph.icu</code>'s authoritative citadel, but something has changed. You are now, officially, <span class="foe">insecure</span>. Nothing from here on can be verified.</p>
+      <nav><a href="#p63">Approach the citadel: turn to 63</a></nav>
+    </section>
+
+    <!-- ===== 63 ===== -->
+    <section id="p63">
+      <header><span class="pg">63</span><span class="ttl">TTL 56</span></header>
+      <p>At the citadel's gate, <em>two</em> answers arrive at the same instant. Both say <code>jph.icu&nbsp;A</code>. Both carry the right query ID. One is real; one was raced in by a forger.</p>
+      <p>Without a chain of trust you have no way to tell them apart.</p>
+      <p class="dice">Flip a coin. (Yes, a real one.)</p>
+      <nav>
+        <a href="#p99">Heads: turn to 99</a>
+        <a href="#p66">Tails: turn to 66</a>
+      </nav>
+    </section>
+
+    <!-- ===== 24 ===== -->
+    <section id="p24">
+      <header><span class="pg">24</span><span class="ttl">TTL 55</span></header>
+      <p>The highway ends at the authoritative citadel of <code>jph.icu</code>. Its keeper hands you the answer, an address wrapped in a crisp <b>RRSIG</b>.</p>
+      <p>Then the air tears. <span class="foe">The Forger</span> steps out of the static, holding an answer that looks identical, signature and all, and is offering it a few milliseconds <em>sooner</em>.</p>
+      <p>"Mine's faster," it purrs. "Who checks signatures anyway?"</p>
+      <nav>
+        <a href="#p100">Verify both against the DNSKEY your chain proves: turn to 100</a>
+        <a href="#p66">Take the faster one: turn to 66</a>
+      </nav>
+    </section>
+
+    <!-- ===== ENDINGS ===== -->
+
+    <section id="p66" class="end bad">
+      <header><span class="pg">66</span><span class="ttl">TTL 0</span></header>
+      <h2>SPOOFED</h2>
+      <p>The answer was a lie. You carry <code>6.6.6.6</code> home in triumph, and the browser opens a perfect copy of the site you wanted, which is quietly collecting every password typed into it.</p>
+      <p>Your journey ends here.</p>
+      <p class="lesson">Unauthenticated answers can be forged. DNSSEC lets resolvers prove where an answer came from.</p>
+      <nav><a href="#p0">Respawn: turn to 0</a></nav>
+    </section>
+
+    <section id="p9" class="end bad">
+      <header><span class="pg">9</span><span class="ttl">TTL 0</span></header>
+      <h2>INTERCEPTED</h2>
+      <p>The certificate was signed by nothing you trust. It was the gatekeeper's own creation. The "encrypted" tunnel leads straight through a machine in the middle, which reads you, rewrites you, and waves you on with a grin.</p>
+      <p class="lesson">Encryption without authentication is just a private conversation with the wrong person. Always validate the chain.</p>
+      <nav><a href="#p0">Respawn: turn to 0</a></nav>
+    </section>
+
+    <section id="p83" class="end bad">
+      <header><span class="pg">83</span><span class="ttl">TTL 0</span></header>
+      <h2>POISONED</h2>
+      <p>You carry the poisoned record home, and the resolver is still serving it to every machine that asks. For the next three days, everyone on the network who wants <code>jph.icu</code> gets sent somewhere else.</p>
+      <p class="lesson">A cache only stores what it was given. Signed records let a validating resolver refuse forgeries before they're cached.</p>
+      <nav><a href="#p0">Respawn: turn to 0</a></nav>
+    </section>
+
+    <section id="p88" class="end bad">
+      <header><span class="pg">88</span><span class="ttl">TTL 0</span></header>
+      <h2>FRAGMENTED</h2>
+      <p>You push on. Somewhere between two routers a fragment of you falls into a firewall and never comes out. What's left can't be reassembled. The browser waits, and waits, and finally shows a spinning wheel.</p>
+      <p class="lesson">When a reply is truncated, retry over TCP. Large signed answers are exactly why DNS over TCP exists.</p>
+      <nav><a href="#p0">Respawn: turn to 0</a></nav>
+    </section>
+
+    <section id="p99" class="end lucky">
+      <header><span class="pg">99</span><span class="ttl">TTL 3600</span></header>
+      <h2>LUCKY</h2>
+      <p>You picked the real one. The browser connects, the page loads, and nobody ever knows how close it was.</p>
+      <p>But it <em>was</em> luck. The forger will be back tomorrow with better timing, and you won't get to flip a coin forever.</p>
+      <p class="lesson">Security that depends on guessing right isn't security. Go back and pick up the DS record.</p>
+      <nav><a href="#p0">Try the honest way: turn to 0</a></nav>
+    </section>
+
+    <section id="p100" class="end good">
+      <header><span class="pg">100</span><span class="ttl">TTL 3600</span></header>
+      <h2>RESOLVED</h2>
+      <p>You check both signatures against the key your chain proves, Root to <code>.icu</code> to <code>jph.icu</code>. The keeper's holds. The Forger's shatters into grey noise and is gone.</p>
+      <p>You race home along the sealed tunnel carrying a <b>validated</b> answer. The browser opens a TLS&nbsp;1.3 connection, checks the certificate, remembers <b>HSTS</b> for next time, and the page loads.</p>
+      <p>The grid glows <span class="win">green</span>.</p>
+      <p class="lesson">Encrypt the transport. Authenticate the answer. Trust only what you can prove.</p>
+      <nav><a href="#p0">Play again: turn to 0</a></nav>
+    </section>
+
+  </main>
+
+  <footer><a href="/">jph.icu</a> &middot; no JavaScript was harmed in the making of this adventure</footer>
+</body>
+</html>
