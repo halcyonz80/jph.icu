@@ -1,0 +1,9 @@
+:root {
+  --bg:#030607;
+  --fg:#9fffb2;
+  --fg-dim:#59d97d;
+  --glow:rgba(120,255,160,.55);
+  --panel:rgba(0,0,0,.55);
+  --border:rgba(120,255,160,.25);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+}
