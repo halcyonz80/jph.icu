@@ -188,3 +188,14 @@ footer a{ color:var(--cyan); }
   html{ scroll-behavior:auto; }
   .floor, section{ animation:none; }
 }
+
+/* Page 1337: reserved for people who read the source. You know who you are. */
+.end.cheat{ border-color:#ff3df0; box-shadow:0 0 32px rgba(255,61,240,.3), inset 0 0 40px rgba(255,61,240,.06); }
+.end.cheat .pg, .end.cheat h2{ color:#ff3df0; text-shadow:0 0 12px rgba(255,61,240,.6); }
+.end.cheat h2{ animation:glitch 2.4s steps(1) infinite; }
+@keyframes glitch{
+  0%,92%,100%{ transform:none; }
+  94%{ transform:translateX(-3px) skewX(-8deg); }
+  96%{ transform:translateX(3px) skewX(6deg); }
+}
+@media (prefers-reduced-motion: reduce){ .end.cheat h2{ animation:none; } }
